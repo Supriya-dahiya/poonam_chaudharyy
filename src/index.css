@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 30s linear infinite;
+  }
+  .animate-ambient-float {
+    animation: ambient-float 40s linear infinite alternate;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ambient-float {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(10vw, -10vh) scale(1.1) rotate(15deg); }
+  66% { transform: translate(-10vw, 15vh) scale(0.9) rotate(-10deg); }
+  100% { transform: translate(25vw, -20vh) scale(1.15) rotate(25deg); }
+}
